@@ -1,0 +1,190 @@
+[
+    {
+        "id": "main_flow",
+        "type": "tab",
+        "label": "ESP32 IoT Data Flow",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "mqtt_in_node",
+        "type": "mqtt in",
+        "z": "main_flow",
+        "name": "ESP32 Data",
+        "topic": "esp32/data",
+        "qos": "1",
+        "datatype": "utf8",
+        "broker": "mqtt_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 120,
+        "y": 200,
+        "wires": [
+            [
+                "debug_raw",
+                "json_parser"
+            ]
+        ]
+    },
+    {
+        "id": "debug_raw",
+        "type": "debug",
+        "z": "main_flow",
+        "name": "Raw Data",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 280,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "json_parser",
+        "type": "json",
+        "z": "main_flow",
+        "name": "Parse JSON",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 280,
+        "y": 200,
+        "wires": [
+            [
+                "debug_parsed",
+                "validate_data"
+            ]
+        ]
+    },
+    {
+        "id": "debug_parsed",
+        "type": "debug",
+        "z": "main_flow",
+        "name": "Parsed Data",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 450,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "validate_data",
+        "type": "function",
+        "z": "main_flow",
+        "name": "Validate & Prepare SQL",
+        "func": "// Verificar que los datos sean válidos\nif (!msg.payload || typeof msg.payload !== 'object') {\n    node.warn(\"Datos no válidos: \" + JSON.stringify(msg.payload));\n    return null;\n}\n\n// Extraer y validar campos\nconst deviceId = msg.payload.device_id || \"UNKNOWN\";\nconst temperature = parseFloat(msg.payload.temperature) || 0;\nconst humidity = parseFloat(msg.payload.humidity) || 0;\n\n// Validar que device_id no esté vacío\nif (!deviceId || deviceId === \"UNKNOWN\") {\n    node.warn(\"device_id faltante o inválido\");\n    return null;\n}\n\n// Preparar consulta SQL\nmsg.topic = \"INSERT INTO sensor_data (device_id, temperature, humidity) VALUES (?, ?, ?)\";\nmsg.payload = [deviceId, temperature, humidity];\n\n// Log para debug\nnode.log(`Preparando SQL: device_id=${deviceId}, temp=${temperature}°C, humidity=${humidity}%`);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 200,
+        "wires": [
+            [
+                "debug_sql",
+                "mysql_insert"
+            ]
+        ]
+    },
+    {
+        "id": "debug_sql",
+        "type": "debug",
+        "z": "main_flow",
+        "name": "SQL Query",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 680,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "mysql_insert",
+        "type": "mysql",
+        "z": "main_flow",
+        "mydb": "4c1ada743af7b5fe",
+        "name": "Insert to DB",
+        "x": 710,
+        "y": 200,
+        "wires": [
+            [
+                "success_debug"
+            ]
+        ]
+    },
+    {
+        "id": "success_debug",
+        "type": "debug",
+        "z": "main_flow",
+        "name": "DB Result",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 890,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "mqtt_broker",
+        "type": "mqtt-broker",
+        "name": "Mosquitto Local",
+        "broker": "mosquitto",
+        "port": "1883",
+        "clientid": "nodered_client",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "4c1ada743af7b5fe",
+        "type": "MySQLdatabase",
+        "name": "BD",
+        "host": "mysql_db",
+        "port": "3306",
+        "db": "iot_data",
+        "tz": "",
+        "charset": "UTF8"
+    }
+]

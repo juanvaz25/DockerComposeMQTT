@@ -1,0 +1,156 @@
+1756834771: mosquitto version 2.0.22 starting
+1756834771: Config loaded from /mosquitto/config/mosquitto.conf.
+1756834771: Opening ipv4 listen socket on port 1883.
+1756834771: Opening websockets listen socket on port 9001.
+1756834771: mosquitto version 2.0.22 running
+1756835137: New connection from 172.20.0.1:60448 on port 1883.
+1756835137: New client connected from 172.20.0.1:60448 as ESP32Client (p2, c1, k15).
+1756835475: Client ESP32Client has exceeded timeout, disconnecting.
+1756835483: New connection from 172.20.0.1:58078 on port 1883.
+1756835483: New client connected from 172.20.0.1:58078 as ESP32Client (p2, c1, k15).
+1756835684: New connection from 172.20.0.6:44704 on port 1883.
+1756835684: New client connected from 172.20.0.6:44704 as nodered_2a8803f9513d8280 (p2, c1, k60).
+1756835852: Client nodered_2a8803f9513d8280 disconnected.
+1756835852: New connection from 172.20.0.6:57970 on port 1883.
+1756835852: New client connected from 172.20.0.6:57970 as nodered_130ef943cca26879 (p2, c1, k60).
+1756836042: Client nodered_130ef943cca26879 disconnected.
+1756836042: New connection from 172.20.0.6:34486 on port 1883.
+1756836042: New client connected from 172.20.0.6:34486 as nodered_ee1068b61f8c9c4a (p2, c1, k60).
+1756836162: Client nodered_ee1068b61f8c9c4a disconnected.
+1756836231: New connection from 172.20.0.6:48212 on port 1883.
+1756836231: New client connected from 172.20.0.6:48212 as nodered_client (p2, c1, k60).
+1756836330: Client nodered_client disconnected.
+1756836331: mosquitto version 2.0.22 terminating
+1756836331: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1756836602: mosquitto version 2.0.22 starting
+1756836602: Config loaded from /mosquitto/config/mosquitto.conf.
+1756836602: Opening ipv4 listen socket on port 1883.
+1756836602: Opening websockets listen socket on port 9001.
+1756836602: mosquitto version 2.0.22 running
+1756836604: New connection from 172.20.0.1:57232 on port 1883.
+1756836604: New client connected from 172.20.0.1:57232 as ESP32Client (p2, c1, k15).
+1756836607: New connection from 172.20.0.6:39154 on port 1883.
+1756836607: New client connected from 172.20.0.6:39154 as nodered_client (p2, c1, k60).
+1756836799: Client nodered_client disconnected.
+1756836800: mosquitto version 2.0.22 terminating
+1756836800: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1756856326: mosquitto version 2.0.22 starting
+1756856326: Config loaded from /mosquitto/config/mosquitto.conf.
+1756856326: Opening ipv4 listen socket on port 1883.
+1756856326: Opening websockets listen socket on port 9001.
+1756856326: mosquitto version 2.0.22 running
+1756856333: New connection from 172.20.0.6:44390 on port 1883.
+1756856333: New client connected from 172.20.0.6:44390 as nodered_client (p2, c1, k60).
+1756856361: New connection from 172.20.0.1:36788 on port 1883.
+1756856361: Client <unknown> disconnected due to protocol error.
+1756856361: New connection from 172.20.0.1:36790 on port 1883.
+1756856410: Client <unknown> closed its connection.
+1756856881: New connection from 172.20.0.1:33138 on port 1883.
+1756856881: New client connected from 172.20.0.1:33138 as ESP32Client (p2, c1, k15).
+1756857544: Client ESP32Client has exceeded timeout, disconnecting.
+1756857561: New connection from 172.20.0.1:37998 on port 1883.
+1756857561: New client connected from 172.20.0.1:37998 as ESP32Client (p2, c1, k15).
+1756857626: Client nodered_client disconnected.
+1756857627: mosquitto version 2.0.22 terminating
+1756857627: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1756857658: mosquitto version 2.0.22 starting
+1756857658: Config loaded from /mosquitto/config/mosquitto.conf.
+1756857658: Opening ipv4 listen socket on port 1883.
+1756857658: Opening websockets listen socket on port 9001.
+1756857658: mosquitto version 2.0.22 running
+1756857663: New connection from 172.20.0.6:43964 on port 1883.
+1756857663: New client connected from 172.20.0.6:43964 as nodered_client (p2, c1, k60).
+1756857663: New connection from 172.20.0.1:36212 on port 1883.
+1756857663: New client connected from 172.20.0.1:36212 as ESP32Client (p2, c1, k15).
+1756858097: Client nodered_client disconnected.
+1756858097: mosquitto version 2.0.22 terminating
+1756858097: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1756858210: mosquitto version 2.0.22 starting
+1756858210: Config loaded from /mosquitto/config/mosquitto.conf.
+1756858210: Opening ipv4 listen socket on port 1883.
+1756858210: Opening websockets listen socket on port 9001.
+1756858210: mosquitto version 2.0.22 running
+1756858210: New connection from 172.20.0.1:50570 on port 1883.
+1756858210: New client connected from 172.20.0.1:50570 as ESP32Client (p2, c1, k15).
+1756858214: New connection from 172.20.0.6:51676 on port 1883.
+1756858214: New client connected from 172.20.0.6:51676 as nodered_client (p2, c1, k60).
+1756858434: Client nodered_client disconnected.
+1756858434: mosquitto version 2.0.22 terminating
+1756858434: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1756859272: mosquitto version 2.0.22 starting
+1756859272: Config loaded from /mosquitto/config/mosquitto.conf.
+1756859272: Opening ipv4 listen socket on port 1883.
+1756859272: Opening websockets listen socket on port 9001.
+1756859272: mosquitto version 2.0.22 running
+1756859274: New connection from 172.20.0.1:45230 on port 1883.
+1756859274: New client connected from 172.20.0.1:45230 as ESP32Client (p2, c1, k15).
+1756859277: New connection from 172.20.0.6:54068 on port 1883.
+1756859277: New client connected from 172.20.0.6:54068 as nodered_client (p2, c1, k60).
+1756859344: Client ESP32Client closed its connection.
+1756859354: New connection from 172.20.0.5:51880 on port 1883.
+1756859354: New client connected from 172.20.0.5:51880 as mqtt-explorer-2aa9bcdf (p2, c1, k60).
+1756859356: New connection from 172.20.0.1:36926 on port 1883.
+1756859356: New client connected from 172.20.0.1:36926 as ESP32Client (p2, c1, k15).
+1756859436: Client mqtt-explorer-2aa9bcdf disconnected.
+1756859448: New connection from 172.20.0.5:54976 on port 1883.
+1756859448: New client connected from 172.20.0.5:54976 as mqtt-explorer-2aa9bcdf (p2, c1, k60).
+1756859562: Client mqtt-explorer-2aa9bcdf disconnected.
+1756859569: New connection from 172.20.0.5:33934 on port 1883.
+1756859569: New client connected from 172.20.0.5:33934 as mqtt-explorer-2aa9bcdf (p2, c1, k60).
+1756859712: Client nodered_client disconnected.
+1756859721: Client ESP32Client has exceeded timeout, disconnecting.
+1756859722: Client mqtt-explorer-2aa9bcdf closed its connection.
+1756859723: mosquitto version 2.0.22 terminating
+1756859723: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1756860513: mosquitto version 2.0.22 starting
+1756860513: Config loaded from /mosquitto/config/mosquitto.conf.
+1756860513: Opening ipv4 listen socket on port 1883.
+1756860513: Opening websockets listen socket on port 9001.
+1756860513: mosquitto version 2.0.22 running
+1756860518: New connection from 172.20.0.1:52252 on port 1883.
+1756860518: New client connected from 172.20.0.1:52252 as ESP32Client (p2, c1, k15).
+1756860519: New connection from 172.20.0.7:35856 on port 1883.
+1756860519: New client connected from 172.20.0.7:35856 as nodered_client (p2, c1, k60).
+1756860640: Client ESP32Client has exceeded timeout, disconnecting.
+1756860645: New connection from 172.20.0.1:34512 on port 1883.
+1756860645: New client connected from 172.20.0.1:34512 as ESP32Client (p2, c1, k15).
+1756860868: Client ESP32Client has exceeded timeout, disconnecting.
+1756860877: New connection from 172.20.0.1:48314 on port 1883.
+1756860877: New client connected from 172.20.0.1:48314 as ESP32Client (p2, c1, k15).
+1756860909: Client ESP32Client has exceeded timeout, disconnecting.
+1756861217: Client nodered_client disconnected.
+1756861229: mosquitto version 2.0.22 terminating
+1756861229: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1756861238: mosquitto version 2.0.22 starting
+1756861238: Config loaded from /mosquitto/config/mosquitto.conf.
+1756861238: Opening ipv4 listen socket on port 1883.
+1756861238: Opening websockets listen socket on port 9001.
+1756861238: mosquitto version 2.0.22 running
+1756861242: New connection from 172.20.0.6:41798 on port 1883.
+1756861242: New client connected from 172.20.0.6:41798 as nodered_client (p2, c1, k60).
+1756861293: Client nodered_client disconnected.
+1756861304: mosquitto version 2.0.22 terminating
+1756861304: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1757371400: mosquitto version 2.0.22 starting
+1757371400: Config loaded from /mosquitto/config/mosquitto.conf.
+1757371400: Opening ipv4 listen socket on port 1883.
+1757371400: Opening websockets listen socket on port 9001.
+1757371400: mosquitto version 2.0.22 running
+1757371407: New connection from 172.20.0.6:60316 on port 1883.
+1757371407: New client connected from 172.20.0.6:60316 as nodered_client (p2, c1, k60).
+1757371703: New connection from 172.20.0.1:45482 on port 1883.
+1757371703: New client connected from 172.20.0.1:45482 as ESP32Client (p2, c1, k15).
+1757372406: Client ESP32Client has exceeded timeout, disconnecting.
+1757372464: Client nodered_client disconnected.
+1757372475: mosquitto version 2.0.22 terminating
+1757372475: Saving in-memory database to /mosquitto/data//mosquitto.db.
+1757983743: mosquitto version 2.0.22 starting
+1757983743: Config loaded from /mosquitto/config/mosquitto.conf.
+1757983743: Opening ipv4 listen socket on port 1883.
+1757983743: Opening websockets listen socket on port 9001.
+1757983743: mosquitto version 2.0.22 running
+1757983751: New connection from 172.20.0.6:37462 on port 1883.
+1757983751: New client connected from 172.20.0.6:37462 as nodered_client (p2, c1, k60).
+1757984597: Client nodered_client disconnected.
+1757984608: mosquitto version 2.0.22 terminating
+1757984608: Saving in-memory database to /mosquitto/data//mosquitto.db.

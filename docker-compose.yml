@@ -1,0 +1,114 @@
+version: '3.8'
+
+services:
+  # Mosquitto MQTT Broker
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+    networks:
+      - iot-network
+    environment:
+      - MOSQUITTO_USERNAME=admin
+      - MOSQUITTO_PASSWORD=password123
+
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword123
+      MYSQL_DATABASE: iot_data
+      MYSQL_USER: iot_user
+      MYSQL_PASSWORD: iot_password123
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    networks:
+      - iot-network
+
+  # Node-RED
+  nodered:
+    image: nodered/node-red:3.1
+    container_name: node_red
+    restart: unless-stopped
+    ports:
+      - "1880:1880"
+    volumes:
+      - node_red_data:/data
+    networks:
+      - iot-network
+    depends_on:
+      - mosquitto
+      - mysql
+    environment:
+      - TZ=America/Argentina/Buenos_Aires
+
+  # PHP con Apache
+  php-web:
+    image: php:8.2-apache
+    container_name: php_web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./php:/var/www/html
+      - ./php-config/php-setup.sh:/usr/local/bin/php-setup.sh
+    networks:
+      - iot-network
+    depends_on:
+      - mysql
+    environment:
+      - APACHE_DOCUMENT_ROOT=/var/www/html
+    command: >
+      bash -c "docker-php-ext-install pdo pdo_mysql mysqli && docker-php-ext-enable pdo_mysql && apache2-foreground"
+
+  # Portainer para administración
+  portainer:
+    image: portainer/portainer-ce:2.19.4
+    container_name: portainer
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+    networks:
+      - iot-network
+
+    # MQTT Explorer - Interfaz web para monitorear MQTT
+  mqtt-explorer:
+    image: smeagolworms4/mqtt-explorer
+    container_name: mqtt_explorer
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    networks:
+      - iot-network
+    depends_on:
+      - mosquitto
+    environment:
+      - HTTP_PORT=4000
+      - HTTP_HOST=0.0.0.0
+
+networks:
+  iot-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+volumes:
+  mysql_data:
+  node_red_data:
+  portainer_data:
